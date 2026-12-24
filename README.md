@@ -1,87 +1,61 @@
 # StudySphere AI
 
-A local-first research and exam-preparation workspace. Upload notes and papers, search them with RAG, inspect cited passages, and study with AI Sensei.
+StudySphere AI is a local-first RAG study workspace. This repository includes two runnable front ends:
 
-## Features
+1. The existing React + FastAPI edition, using Ollama embeddings and ChromaDB.
+2. The requested Python learning edition, using Streamlit, Hugging Face Transformers, Sentence Transformers, and FAISS.
 
-- PDF, DOCX, TXT and CSV upload with page-aware text extraction.
-- Ollama embeddings (nomic-embed-text) stored in persistent ChromaDB.
-- Ollama answer generation (llama3.2 recommended) with retrieved source passages, page citations, and an evidence-check/retry step.
-- English, Hindi and Japanese query support against English documents. Non-English questions are translated for retrieval; responses are requested in the question language.
-- Multi-document source comparison, study materials, exam preparation and answer feedback.
-- AI Sensei with document-grounded explanations, hints, viva prompts, and spoken answer transcription/evaluation where browser speech support is available.
-- PowerPoint generation from uploaded source documents, with AI summaries, RAG workflow diagram, citations and speaker notes.
-- Retrieval evaluation: Precision@K, Recall@K, MRR and measured latency. Answer quality requires human review.
-- Light, dark and Neo Tokyo themes.
+## Requested Python / Hugging Face / FAISS stack
 
-## Requirements
+The Streamlit edition is implemented in backend/streamlit_app.py and backend/hf_rag.py. Sentence Transformers converts document chunks and questions into normalized vectors. FAISS performs cosine-style retrieval using inner product over normalized vectors. Hugging Face Transformers runs google/flan-t5-base to draft answers from the retrieved passages. The index and source metadata persist locally in backend/hf_data/.
 
-- Python 3.12 or compatible version supported by the listed packages.
-- Node.js 20 or newer.
-- Ollama running locally.
+Run locally from the repository root:
 
-Pull the generation and embedding models:
+~~~powershell
+cd backend
+python -m venv .venv-hf
+.\.venv-hf\Scripts\Activate.ps1
+pip install -r requirements-streamlit.txt
+streamlit run streamlit_app.py
+~~~
 
-```powershell
+Open the local Streamlit URL, normally http://localhost:8501. First startup downloads the Sentence Transformers embedding model and Hugging Face generation model. For faster model loading, use Google Colab with a GPU runtime and the notebook docs/studysphere-hf-faiss-colab.ipynb. The notebook demonstrates embedding, FAISS retrieval and Hugging Face generation using original demo passages.
+
+## Existing React + Ollama edition
+
+The React edition remains available. It uses FastAPI, Ollama (llama3.2 and nomic-embed-text), ChromaDB, page-aware document extraction, citations, comparison, tutor and exam-preparation workflows, presentations and evaluation. Run it using the existing commands below.
+
+### Models
+
+~~~powershell
 ollama pull llama3.2
 ollama pull nomic-embed-text
-```
+~~~
 
-## Run on Windows
+### Run the API
 
-Open two PowerShell terminals in the project root.
-
-Terminal 1 — API:
-
-```powershell
+~~~powershell
 cd backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python -m uvicorn app.main:app --reload
-```
+~~~
 
-Terminal 2 — frontend:
+### Run the React frontend in a second terminal
 
-```powershell
+~~~powershell
 cd frontend
 npm ci
 npm run dev
-```
+~~~
 
-Open http://localhost:5173. API health: http://localhost:8000/api/health. Interactive API docs: http://localhost:8000/docs.
+Open http://localhost:5173. API health is http://localhost:8000/api/health; API docs are at http://localhost:8000/docs.
 
-If Python packages are already installed in the backend virtual environment, skip the venv creation and install commands. Keep Ollama, the API and Vite running while using the app.
+## Evaluation and limitations
 
-## Configuration
+Retrieval evaluation reports Precision@K, Recall@K, MRR and measured latency from supplied relevance labels. Answer quality still requires human review. The LLM evidence checker is an additional model pass, not a formal proof. OCR for scanned PDFs and multi-user authentication are not included. The Streamlit Hugging Face edition and React Ollama edition persist separate indexes and use different models.
 
-Optional environment variables in the backend process:
+## Local data
 
-- OLLAMA_URL — defaults to http://localhost:11434.
-- OLLAMA_MODEL — answer model; defaults to llama3.2:latest and auto-selects an installed chat model if needed.
-- OLLAMA_EMBED_MODEL — defaults to nomic-embed-text.
-
-## Data and privacy
-
-SQLite metadata is stored in backend/studysphere.db; vectors are stored in backend/chroma_data/; uploaded documents are handled locally. These generated data paths are ignored by Git. The application currently has no multi-user authentication or user isolation; run it as a personal local workspace.
-
-## Architecture
-
-```mermaid
-flowchart LR
-  U[React + Vite UI] --> A[FastAPI]
-  A --> E[PDF / DOCX / TXT / CSV extraction]
-  E --> C[Page-aware chunks]
-  C --> O[Ollama nomic-embed-text]
-  O --> V[Persistent ChromaDB]
-  Q[User question] --> QE[Question embedding]
-  QE --> V
-  V --> R[Retrieved passages + pages]
-  R --> G[Ollama llama3.2]
-  G --> X[Evidence verification / correction]
-  X --> UI[Answer + source citations]
-```
-
-## Notes
-
-The evidence checker is an additional LLM pass, not a formal proof of correctness. Review citations and original documents for important work. OCR for scanned PDFs and multi-user authentication are not included. Evaluation metrics are only meaningful when relevant documents are labeled accurately. Browser speech input depends on browser support and microphone permission.
+SQLite, ChromaDB and FAISS data, uploads and environment files are excluded from Git. See .gitignore. Do not commit private documents or model secrets.

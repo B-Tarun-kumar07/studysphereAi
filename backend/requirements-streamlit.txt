@@ -1,0 +1,6 @@
+streamlit==1.69.0
+sentence-transformers==6.3.0
+transformers==5.27.1
+faiss-cpu==1.16.1
+
+-r requirements.txt
