@@ -1,0 +1,91 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 7 0 R >>
+endobj
+6 0 obj
+<< /Length 982 >>
+stream
+BT
+/F1 17 Tf
+54 742 Td
+/F1 17 Tf
+(A Small Study of Retrieval Methods) Tj
+0 -30 Td
+/F1 10 Tf
+(StudySphere Demonstration Paper) Tj
+0 -17 Td
+/F1 13 Tf
+(Abstract) Tj
+0 -17 Td
+/F1 10 Tf
+(This self-authored sample examines how a student team might compare lexical retrieval with semantic retrieval for searching course notes. It is illustrative educational material, not a report of a real experiment.) Tj
+0 -23 Td
+/F1 13 Tf
+(Methodology) Tj
+0 -17 Td
+/F1 10 Tf
+(The hypothetical study uses 30 short course-note passages and 12 questions. Each question is paired with passages manually labeled relevant by two reviewers. The lexical baseline uses TF-IDF vectors and cosine similarity. The semantic approach is described conceptually as embedding each passage and query in a shared vector space.) Tj
+0 -23 Td
+/F1 10 Tf
+(Evaluation measures include Precision at 5, Recall at 5, mean reciprocal rank, and response latency. Reviewers would resolve disagreements before scoring.) Tj
+0 -17 Td
+ET
+endstream
+endobj
+7 0 obj
+<< /Length 1058 >>
+stream
+BT
+/F1 17 Tf
+54 742 Td
+/F1 17 Tf
+(Illustrative Findings and Limitations) Tj
+0 -30 Td
+/F1 13 Tf
+(Findings) Tj
+0 -17 Td
+/F1 10 Tf
+(For a query using the same vocabulary as a note, lexical matching can retrieve useful passages with low setup cost. Semantic retrieval may help when a question paraphrases the source, but it requires an embedding model and careful evaluation. These are expected trade-offs, not measured results.) Tj
+0 -23 Td
+/F1 13 Tf
+(Limitations) Tj
+0 -17 Td
+/F1 10 Tf
+(The small hypothetical collection cannot represent all subjects or writing styles. Human relevance labels may be inconsistent. Latency depends on hardware and model size. This document provides no real benchmark numbers, and its claims should not be cited as empirical findings.) Tj
+0 -23 Td
+/F1 13 Tf
+(Conclusion) Tj
+0 -17 Td
+/F1 10 Tf
+(A fair comparison should use the same documents, questions, relevance labels, and top-k setting for both methods. Report measured retrieval metrics and latency separately, then have reviewers assess answer faithfulness.) Tj
+0 -23 Td
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000317 00000 n 
+0000000443 00000 n 
+0000001476 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+2586
+%%EOF
