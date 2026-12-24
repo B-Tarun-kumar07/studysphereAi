@@ -14,11 +14,16 @@ class HFRAG:
     def __init__(self):
         import faiss
         from sentence_transformers import SentenceTransformer
-        from transformers import pipeline
+        from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+        import torch
         DATA_DIR.mkdir(parents=True,exist_ok=True)
         self.faiss=faiss
         self.embedder=SentenceTransformer(EMBED_MODEL)
-        self.generator=pipeline('text2text-generation',model=GEN_MODEL,device=-1)
+        self.tokenizer=AutoTokenizer.from_pretrained(GEN_MODEL)
+        self.generator=AutoModelForSeq2SeqLM.from_pretrained(GEN_MODEL)
+        self.device='cpu'
+        self.generator.to(self.device)
+        self.torch=torch
         self.records=[]
         dim=self.embedder.get_sentence_embedding_dimension()
         self.index=faiss.IndexIDMap2(faiss.IndexFlatIP(dim))
@@ -73,5 +78,7 @@ class HFRAG:
         if not sources:return {'answer':"I couldn't find enough information in the uploaded documents to answer reliably.",'sources':[],'latency_ms':0}
         context='\n'.join('['+s['name']+', page '+str(s['page'])+'] '+s['text'] for s in sources)
         prompt='Answer only from the evidence. If not supported, say so. Give a concise answer and cite file and page.\nQuestion: '+question+'\nEvidence: '+context+'\nAnswer:'
-        started=time.perf_counter();text=self.generator(prompt,max_new_tokens=220,do_sample=False)[0]['generated_text'].strip()
+        started=time.perf_counter();inputs=self.tokenizer(prompt,return_tensors='pt',truncation=True,max_length=1024).to(self.device)
+        with self.torch.inference_mode():output=self.generator.generate(**inputs,max_new_tokens=220,num_beams=2,do_sample=False)
+        text=self.tokenizer.decode(output[0],skip_special_tokens=True).strip()
         return {'answer':text,'sources':sources,'latency_ms':round((time.perf_counter()-started)*1000,1)}
