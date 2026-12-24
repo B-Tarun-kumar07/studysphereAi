@@ -1,18 +1,20 @@
-# Stack overview
+# StudySphere AI stack
 
-## Streamlit / Hugging Face / FAISS edition
+## Main anime interface
 
-- Python: application language.
-- Streamlit: user interface.
-- Sentence Transformers: text embeddings using all-MiniLM-L6-v2.
-- FAISS: local dense vector similarity search.
-- Hugging Face Transformers: answer model google/flan-t5-base.
-- Google Colab: optional GPU development and experimentation; notebook at studysphere-hf-faiss-colab.ipynb.
+- React and TypeScript: anime-styled user interface.
+- FastAPI: uploads, questions and study features.
+- Ollama `nomic-embed-text`: document and question embeddings.
+- ChromaDB: persistent vector retrieval.
+- Ollama `llama3.2:latest`: source-grounded answers and evidence checks.
+- SQLite: document metadata, extracted passages and app analytics.
 
-## React / Ollama edition
+Start the main app with `scripts/start-all.ps1`.
 
-- FastAPI backend and React + TypeScript frontend.
-- Ollama answer and embedding models.
-- ChromaDB vector persistence.
+## Optional Streamlit demo
 
-The editions are alternatives in one repo. Their model stores are separate.
+`backend/streamlit_app.py` demonstrates the alternate Hugging Face + Sentence Transformers + FAISS stack. It has a separate index and is not used by the anime interface.
+
+## Google Colab
+
+`studysphere-hf-faiss-colab.ipynb` demonstrates embeddings, FAISS retrieval and Hugging Face generation with a GPU-backed Colab runtime.
